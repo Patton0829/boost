@@ -1,0 +1,8 @@
+{
+  "name": "boost",
+  "displayName": "梯度提升树故障诊断",
+  "version": "1.0.0",
+  "type": "python",
+  "entry": "train.py",
+  "description": "在 12×12 时频图像素及行列均值上训练直方图梯度提升树。每个曲线点对应一个 boosting 阶段。"
+}
