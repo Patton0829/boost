@@ -8,11 +8,15 @@ from common import load_validation
 from train import IMAGE_SIZE, extract_features
 
 
-def predict(model_path, pixels):
+def load_predictor(model_path):
     model = joblib.load(model_path)
-    with threadpool_limits(limits=2):
-        return model.predict_proba(extract_features(pixels))
+
+    def predict(pixels):
+        with threadpool_limits(limits=2):
+            return model.predict_proba(extract_features(pixels))
+
+    return predict
 
 
 if __name__ == "__main__":
-    run_prediction("boost", IMAGE_SIZE, predict, load_validation)
+    run_prediction("boost", IMAGE_SIZE, load_predictor, load_validation)
